@@ -83,22 +83,29 @@ function stop(cancelled) {
 $('record').onclick = ()=>state==='idle' ? start() : stop(false);
 $('cancel').onclick = ()=>stop(true);
 $('redo').onclick = reset;
-for (const [province] of areas) $('province').add(new Option(province, province));
-function loadCities() {
-  const [, ...cities] = areas[$('province').selectedIndex];
-  $('city').replaceChildren(...cities.map(city => new Option(city, city)));
+function fill(id, names, selected) {
+  $(id).replaceChildren(...names.map(name => new Option(name, name)));
+  if (names.includes(selected)) $(id).value = selected;
 }
-$('province').onchange = loadCities;
+function loadDistricts(selected) {
+  fill('district', areas[$('province').value][$('city').value], selected);
+  $('applyArea').disabled = !$('district').value;
+}
+function loadCities(city, district) {
+  fill('city', Object.keys(areas[$('province').value]), city);
+  loadDistricts(district);
+}
+$('province').onchange = () => loadCities();
+$('city').onchange = () => loadDistricts();
 $('choose').onclick = () => {
-  const [province, city] = $('answer').value.split(' ');
-  $('province').value = province || areas[0][0];
-  loadCities();
-  if (city) $('city').value = city;
+  const [province, city, district] = $('answer').value.split(' ');
+  fill('province', Object.keys(areas), province);
+  loadCities(city, district);
   $('picker').showModal();
 };
 $('dismiss').onclick = () => $('picker').close();
 $('applyArea').onclick = () => {
-  $('answer').value = $('province').value + ' ' + $('city').value;
+  $('answer').value = [$('province').value, $('city').value, $('district').value].join(' ');
   $('picker').close();
   render();
 };
@@ -126,6 +133,6 @@ $('success').onclose = () => {
   render();
   $('redo').focus({preventScroll:true});
 };
-$('help').onclick = ()=>alert('靠近麦克风说一段 6–60 秒的家乡话，填写答案后即可发送。');
+$('help').onclick = () => $('rules').showModal();
 $('back').onclick = ()=>history.back();
 render();
