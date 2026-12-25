@@ -73,12 +73,13 @@ body:has(#success[open]) { overflow:hidden }
   #success[open] .spark-burst { display:block }
   .spark-burst i {
     --delay:.1s;
-    animation:spark-flight .5s cubic-bezier(.15,.55,.48,1) var(--delay) infinite both;
+    --flight-time:.6s;
+    animation:spark-flight var(--flight-time) cubic-bezier(.15,.55,.48,1) var(--delay) infinite both;
   }
-  .spark-burst i:nth-child(4n+2) { --delay:.35s }
-  .spark-burst i:nth-child(4n+3) { --delay:.225s }
-  .spark-burst i:nth-child(4n) { --delay:.475s }
-  .spark-burst i::before { animation:spark-fall .5s linear var(--delay) infinite both }
+  .spark-burst i:nth-child(4n+2) { --delay:.4s }
+  .spark-burst i:nth-child(4n+3) { --delay:.25s }
+  .spark-burst i:nth-child(4n) { --delay:.55s }
+  .spark-burst i::before { animation:spark-fall var(--flight-time) linear var(--delay) infinite both }
 }
 @keyframes spark-flight {
   from { transform:translateX(0) }
@@ -91,8 +92,26 @@ body:has(#success[open]) { overflow:hidden }
 }
 .confetti { position:absolute;height:auto }
 @media (prefers-reduced-motion:no-preference) {
-  #success[open] .success-note { animation:note-drop .35s ease-out .1s both }
-  #success[open] .confetti { animation:confetti-burst .28s ease-out .1s both }
+  #success[open] .success-note {
+    --drift:-2rem;
+    animation:note-drop .35s ease-out .1s both, art-float 3s ease-in-out .45s infinite;
+  }
+  #success[open] .confetti {
+    animation:confetti-burst .28s ease-out .1s both, art-float var(--period) ease-in-out var(--start) infinite;
+  }
+  .confetti:nth-of-type(2) { --drift:2rem; --period:3.4s; --start:.44s }
+  .confetti:nth-of-type(3) { --drift:-3rem; --period:2.6s; --start:.62s }
+  .confetti:nth-of-type(4) { --drift:2.5rem; --period:3.1s; --start:.78s }
+  .confetti:nth-of-type(5) { --drift:-2rem; --period:2.4s; --start:.4s }
+  .confetti:nth-of-type(6) { --drift:3rem; --period:2.8s; --start:.55s }
+  .confetti:nth-of-type(7) { --drift:2rem; --period:2.5s; --start:.83s }
+  .confetti:nth-of-type(8) { --drift:-2.5rem; --period:3.3s; --start:.7s }
+  .confetti:nth-of-type(9) { --drift:-2rem; --period:2.9s; --start:.48s }
+}
+@keyframes art-float {
+  0%,100% { translate:0 0 }
+  25% { translate:0 var(--drift) }
+  75% { translate:0 calc(-1 * var(--drift)) }
 }
 @keyframes note-drop {
   from { transform:translateY(-30rem);opacity:0 }
