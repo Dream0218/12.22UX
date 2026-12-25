@@ -71,8 +71,14 @@ body:has(#success[open]) { overflow:hidden }
 .spark-burst i:nth-child(even)::before { width:5.75rem;height:5.75rem;border-radius:50% }
 @media (prefers-reduced-motion:no-preference) {
   #success[open] .spark-burst { display:block }
-  .spark-burst i { animation:spark-flight .5s cubic-bezier(.15,.55,.48,1) .1s both }
-  .spark-burst i::before { animation:spark-fall .5s linear .1s both }
+  .spark-burst i {
+    --delay:.1s;
+    animation:spark-flight .5s cubic-bezier(.15,.55,.48,1) var(--delay) infinite both;
+  }
+  .spark-burst i:nth-child(4n+2) { --delay:.35s }
+  .spark-burst i:nth-child(4n+3) { --delay:.225s }
+  .spark-burst i:nth-child(4n) { --delay:.475s }
+  .spark-burst i::before { animation:spark-fall .5s linear var(--delay) infinite both }
 }
 @keyframes spark-flight {
   from { transform:translateX(0) }
