@@ -95,7 +95,16 @@ function stop(cancelled) {
 }
 $('record').onclick = ()=>state==='idle' ? start() : stop(false);
 $('cancel').onclick = ()=>stop(true);
-$('redo').onclick = reset;
+$('redo').onclick = () => {
+  audio?.pause();
+  openDialog($('clearTake'));
+};
+$('keepTake').onclick = () => $('clearTake').close();
+$('confirmClear').onclick = () => {
+  $('clearTake').close();
+  reset();
+  $('record').focus({preventScroll:true});
+};
 const wheelValues = {};
 for (const wheel of document.querySelectorAll('.wheels > div')) {
   let origin, suppressClick = false;

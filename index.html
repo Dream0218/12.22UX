@@ -1,8 +1,16 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>猜乡音 - 发乡音</title><link rel="stylesheet" href="style.css"></head><body><main class="phone"><header><div class="status"><span>9:41</span><span class="sys">▮▮▮　⌁　▭</span></div><nav><button id="back">‹</button><h1>发乡音</h1><button id="help">?</button></nav></header><section class="hero"><div class="timer"><svg id="meter" viewBox="-58 -58 116 116" aria-hidden="true"></svg><div class="seconds" id="seconds">00</div><div class="unit">秒</div></div><div class="message" id="message">开始后靠近麦克风说话<br>最短6s，最长60s</div><div class="actions"><button class="secondary" id="cancel" hidden>取消录音</button><button class="primary" id="record">开始录音</button><button class="secondary reset" id="redo" hidden>清空重录</button></div><div class="prompt" id="prompt">不知道说什么？点我看看 <span id="refresh">↻</span></div></section><section class="panel"><div class="box recording"><div class="box-head"><strong>我的录音</strong><span id="recordStatus">等待录音</span></div><div class="player"><button id="play">▶</button><div class="track"><i id="progress"></i><b id="knob"></b></div><span id="time">00s/00s</span></div></div><div class="box answer"><div class="box-head"><strong>设置答案</strong><span>请选择方言所属地区</span></div><button id="choose" aria-haspopup="dialog"><span id="answerLabel">点击选择答案</span><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="m1 1 6 6-6 6" fill="none" stroke="#999" stroke-width="1.5"/></svg></button><input type="hidden" id="answer"></div></section><p class="note">温馨提示：发送后，其他用户可以在猜乡音中听到你的乡音，<br>参与猜测后才能查看答案。每人每日仅可发送1次。</p><button class="send" id="send" disabled>请先录制一段乡音</button><div class="home"></div></main>
 <dialog id="notice" aria-labelledby="noticeText"><p id="noticeText"></p><form method="dialog"><button>知道了</button></form></dialog>
+<dialog id="clearTake" aria-labelledby="clearTitle" aria-describedby="clearCopy">
+  <h2 id="clearTitle">清空重录提示</h2>
+  <p id="clearCopy">是否清空录音重新录制？清空后不可恢复</p>
+  <div>
+    <button id="keepTake" autofocus>取消</button>
+    <button id="confirmClear">确定清空</button>
+  </div>
+</dialog>
 <dialog id="rules" aria-labelledby="rulesTitle">
 <h2 id="rulesTitle">发乡音规则</h2>
-<p>1. 声音时长：6—60 秒，慢慢说就好，太短的心声很难被捞到哦。</p>
+<p>1. 声音时长：最短6s，最长60s，慢慢说就好，太短的乡音很难猜哦。</p>
 <p>2. 温柔约定：分享情绪、碎碎念、小趣事，拒绝吵架、骚扰、广告和不良话术。</p>
 <p>3. 隐私提醒：请勿说出住址、电话这类隐私，保护好自己。</p>
 <p>4. 社区守护：所有语音会经过内容审核，不符合社区氛围将无法投放。</p>
@@ -11,6 +19,16 @@
 </dialog>
 <dialog id="success" aria-labelledby="publish-title" aria-describedby="publish-copy">
   <div class="success-art" aria-hidden="true">
+    <div class="spark-burst">
+      <i style="--flight:-112rem;--rise:-44rem;--spin:-205deg;--ink:#ffd65e"></i>
+      <i style="--flight:-84rem;--rise:-79rem;--spin:160deg;--ink:#47dff5"></i>
+      <i style="--flight:-42rem;--rise:-91rem;--spin:-146deg;--ink:#ff6345"></i>
+      <i style="--flight:28rem;--rise:-86rem;--spin:210deg;--ink:#ffd65e"></i>
+      <i style="--flight:76rem;--rise:-67rem;--spin:185deg;--ink:#58a5ff"></i>
+      <i style="--flight:111rem;--rise:-36rem;--spin:-120deg;--ink:#ff6345"></i>
+      <i style="--flight:91rem;--rise:-12rem;--spin:145deg;--ink:#47dff5"></i>
+      <i style="--flight:-94rem;--rise:-8rem;--spin:-170deg;--ink:#58a5ff"></i>
+    </div>
     <img class="success-note" src="assets/success-note.png" alt="">
     <img class="confetti" src="assets/confetti-loop.png" alt="" style="left:26.666666666666668rem;top:8.666666666666666rem;width:43.333333333333336rem;--dx:52rem;--dy:40.333333333333336rem">
     <img class="confetti" src="assets/confetti-cyan.png" alt="" style="left:131.66666666666666rem;top:11.666666666666666rem;width:14.333333333333334rem;--dx:-38.5rem;--dy:51rem">
